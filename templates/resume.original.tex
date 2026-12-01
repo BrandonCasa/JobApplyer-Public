@@ -1,0 +1,209 @@
+% Fictional candidate résumé example
+% Compile with XeLaTeX. One-column selectable text with tcolorbox section styling.
+% Parser tuning: tight heading-to-bullet spacing and larger entry-to-entry gaps prevent
+% OpenResume-style heuristics from splitting each role/project header away from its bullets.
+
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[
+  top=0.28in,
+  bottom=0.18in,
+  left=0.50in,
+  right=0.50in
+]{geometry}
+
+\usepackage{fontspec}
+\setmainfont{Roboto}[Ligatures=NoCommon]
+\setsansfont{Roboto}[Ligatures=NoCommon]
+
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[most]{tcolorbox}
+
+\definecolor{textmain}{RGB}{22,24,28}
+\definecolor{sectiontitle}{RGB}{8,10,14}
+\definecolor{boxfill}{RGB}{250,251,253}
+\definecolor{boxframe}{RGB}{214,219,228}
+
+\color{textmain}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+\pagenumbering{gobble}
+\raggedright
+\urlstyle{same}
+
+\setlist[itemize]{
+  leftmargin=1.15em,
+  topsep=0pt,
+  itemsep=0.75pt,
+  parsep=0pt,
+  partopsep=0pt,
+  before=\vspace{-2pt},
+  after=\vspace{1pt}
+}
+
+\newtcolorbox{sectionbox}[1]{%
+  enhanced,
+  breakable,
+  colback=boxfill,
+  colframe=boxframe,
+  arc=5pt,
+  boxrule=0.55pt,
+  left=7pt,
+  right=7pt,
+  top=5pt,
+  bottom=5pt,
+  before skip=4pt,
+  after skip=4pt,
+  drop shadow=black!14,
+  title={#1},
+  coltitle=sectiontitle,
+  fonttitle=\fontsize{13.2}{14.6}\selectfont\bfseries,
+  boxed title style={
+    enhanced,
+    colback=boxfill,
+    colframe=boxfill,
+    boxrule=0pt,
+    arc=4pt,
+    left=0pt,
+    right=0pt,
+    top=0pt,
+    bottom=1pt
+  },
+  attach boxed title to top left={
+    xshift=0pt,
+    yshift=-1pt
+  },
+  separator sign none,
+  titlerule=0.85pt,
+  titlerule style={boxframe},
+  after title=\vspace{3pt}
+}
+
+\newcommand{\resumeHeader}[4]{%
+  \begin{center}
+    {\fontsize{19.5}{21}\selectfont\bfseries #1}\\[2pt]
+    {\fontsize{9.7}{11}\selectfont
+      #2 \;|\; #3 \;|\; #4
+    }
+  \end{center}
+  \vspace{-8pt}
+}
+
+\newcommand{\resumeSubheading}[4]{%
+  \begin{tabularx}{\linewidth}{
+    @{}
+    >{\raggedright\arraybackslash}X
+    >{\raggedleft\arraybackslash}p{1.65in}
+    @{}
+  }
+    {\fontsize{10.7}{12}\selectfont\bfseries #1} &
+    {\fontsize{10.2}{12}\selectfont #2} \\
+
+    {\fontsize{10}{11.5}\selectfont\itshape #3} &
+    {\fontsize{10}{11.5}\selectfont\itshape #4}
+  \end{tabularx}
+  \vspace{-5pt}
+}
+
+\newcommand{\resumeProject}[3]{%
+  {\fontsize{10.7}{12}\selectfont\bfseries #1}
+  \hfill
+  {\fontsize{10.2}{12}\selectfont #2}\\
+  {\fontsize{10}{11.5}\selectfont\itshape #3}\\[-5pt]
+}
+
+\newcommand{\resumeEntryGap}{%
+  \par\vspace{8pt}
+}
+
+\newcommand{\skill}[1]{%
+  {\fontsize{9.5}{10.5}\selectfont #1}
+}
+
+\newcommand{\skillsep}{%
+  ,\space
+}
+
+\begin{document}
+
+\resumeHeader
+  {Example Candidate}
+  {Example City}
+  {\href{mailto:candidate@example.com}{candidate@example.com}}
+  {\href{https://example.com/}{example.com}}
+
+\begin{sectionbox}{Professional Summary}
+
+Library operations specialist with experience organizing collections, supporting public programs, and turning circulation records into clear reports.
+
+\end{sectionbox}
+\resumeEntryGap
+
+\begin{sectionbox}{Work Experience}
+
+\resumeSubheading
+  {Example City Library}
+  {Jan. 2022 -- Jun. 2024}
+  {Collections Coordinator}
+  {Example City}
+
+\begin{itemize}
+  \item Cataloged new materials and checked classification records before shelving.
+  \item Prepared monthly reports on circulation, holds, and reservations.
+  \item Coordinated shelf audits and corrected item locations in the catalog.
+  \item Wrote a handling guide for donated books and archival materials.
+  \item Helped plan public reading events and prepare room schedules.
+  \item Logged repair requests for materials that needed new bindings.
+  \item Trained front desk volunteers on the checkout and return process.
+  \item Maintained a checklist for opening and closing the reading room.
+\end{itemize}
+
+\resumeEntryGap
+
+\resumeSubheading
+  {Sample Community Library}
+  {Mar. 2019 -- Dec. 2021}
+  {Library Assistant}
+  {Example Town}
+
+\begin{itemize}
+  \item Sorted returned materials and routed requested items to the holds desk.
+  \item Created shelf signs to help visitors find frequently requested collections.
+  \item Recorded supply counts and flagged items that needed restocking.
+  \item Answered visitor questions about library hours and borrowing procedures.
+\end{itemize}
+
+\end{sectionbox}
+
+\resumeEntryGap
+
+\begin{sectionbox}{Education}
+\resumeSubheading
+  {Example Community College}
+  {Sep. 2016 -- Jun. 2018}
+  {Associate Degree in Library Technology}
+  {Example Town}
+\end{sectionbox}
+
+\resumeEntryGap
+
+\begin{sectionbox}{Skills}
+\skill{Cataloging}\skillsep
+\skill{Collection audits}\skillsep
+\skill{Circulation reporting}\skillsep
+\skill{Program scheduling}\skillsep
+\skill{Visitor services}
+\end{sectionbox}
+
+\end{document}

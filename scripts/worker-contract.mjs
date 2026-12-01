@@ -1,0 +1,14 @@
+import { build } from 'esbuild';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+await mkdir('tmp', { recursive: true });
+await build({ entryPoints: ['src/shared/worker-contract.ts'], outfile: 'tmp/worker-contract.mjs', bundle: true, platform: 'node', format: 'esm' });
+const contract = await import(pathToFileURL(resolve('tmp/worker-contract.mjs')));
+const { z } = await import('zod');
+const schema = (value) => z.toJSONSchema(value, { io: 'input' });
+const output = JSON.stringify({ version: contract.WORKER_VERSION, observationIdentityFields: contract.observationIdentityFields, request: schema(contract.requestSchema), reply: schema(contract.replySchema), payloads: Object.fromEntries(Object.entries(contract.payloadSchemas).map(([key, value]) => [key, schema(value)])), results: Object.fromEntries(Object.entries(contract.resultSchemas).map(([key, value]) => [key, schema(value)])) }, null, 2) + '\n';
+const path = 'scripts/browser_worker/protocol.schema.json';
+if (process.argv.includes('--write')) await writeFile(path, output);
+else if (await readFile(path, 'utf8') !== output) throw new Error('Worker contract drift: run node scripts/worker-contract.mjs --write');
+console.log('Worker contract parity verified');

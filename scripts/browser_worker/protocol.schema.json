@@ -1,0 +1,4315 @@
+{
+  "version": 2,
+  "observationIdentityFields": [
+    "elements",
+    "tabs"
+  ],
+  "request": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "version": {
+        "type": "number",
+        "const": 2
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      },
+      "command": {
+        "type": "string",
+        "enum": [
+          "hello",
+          "reconcile",
+          "start",
+          "navigate",
+          "navigate_effect",
+          "snapshot",
+          "act",
+          "key",
+          "scroll",
+          "screenshot",
+          "show",
+          "tabs",
+          "switch_tab",
+          "open_tab",
+          "history",
+          "close",
+          "cancel"
+        ]
+      },
+      "payload": {
+        "type": "object",
+        "propertyNames": {
+          "type": "string"
+        },
+        "additionalProperties": {}
+      },
+      "timeoutMs": {
+        "type": "integer",
+        "minimum": 100,
+        "maximum": 300000
+      }
+    },
+    "required": [
+      "version",
+      "id",
+      "command",
+      "payload"
+    ],
+    "additionalProperties": false
+  },
+  "reply": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "oneOf": [
+      {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "number",
+            "const": 2
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "ok": {
+            "type": "boolean",
+            "const": true
+          },
+          "result": {}
+        },
+        "required": [
+          "version",
+          "id",
+          "ok",
+          "result"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "number",
+            "const": 2
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ok": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "version",
+          "id",
+          "ok",
+          "error"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  },
+  "payloads": {
+    "hello": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "reconcile": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "actionId"
+      ],
+      "additionalProperties": false
+    },
+    "start": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "profileDir": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "browserPath": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "headless": {
+          "type": "boolean"
+        },
+        "session": {
+          "type": "string",
+          "enum": [
+            "application",
+            "discovery",
+            "mail"
+          ]
+        }
+      },
+      "required": [
+        "profileDir",
+        "headless"
+      ],
+      "additionalProperties": false
+    },
+    "navigate": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "navigate_effect": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "actionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "revision": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "jobId",
+        "actionId",
+        "revision",
+        "url",
+        "targetId"
+      ],
+      "additionalProperties": false
+    },
+    "snapshot": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "act": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "actionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "revision": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "type",
+            "click",
+            "double_click",
+            "select",
+            "check",
+            "upload",
+            "hover",
+            "drag",
+            "navigate"
+          ]
+        },
+        "value": {
+          "type": [
+            "string",
+            "boolean"
+          ]
+        },
+        "destinationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "exact": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "jobId",
+        "actionId",
+        "revision",
+        "targetId",
+        "operation"
+      ],
+      "additionalProperties": false
+    },
+    "key": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "actionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "revision": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "targetId": {
+          "type": "string"
+        },
+        "key": {
+          "type": "string",
+          "enum": [
+            "Tab",
+            "Escape",
+            "Enter"
+          ]
+        }
+      },
+      "required": [
+        "jobId",
+        "actionId",
+        "revision",
+        "key"
+      ],
+      "additionalProperties": false
+    },
+    "scroll": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": [
+            "up",
+            "down"
+          ]
+        },
+        "distance": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000
+        }
+      },
+      "required": [
+        "direction",
+        "distance"
+      ],
+      "additionalProperties": false
+    },
+    "screenshot": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "show": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "visible": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "visible"
+      ],
+      "additionalProperties": false
+    },
+    "tabs": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "switch_tab": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "tabId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "tabId"
+      ],
+      "additionalProperties": false
+    },
+    "open_tab": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "additionalProperties": false
+    },
+    "history": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": [
+            "back",
+            "forward"
+          ]
+        }
+      },
+      "required": [
+        "direction"
+      ],
+      "additionalProperties": false
+    },
+    "close": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "cancel": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "requestId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "results": {
+    "hello": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "protocolVersion": {
+          "type": "number",
+          "const": 2
+        },
+        "ledgerVersion": {
+          "type": "number",
+          "const": 2
+        }
+      },
+      "required": [
+        "protocolVersion",
+        "ledgerVersion"
+      ],
+      "additionalProperties": false
+    },
+    "reconcile": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "absent",
+            "legacy",
+            "claimed",
+            "completed"
+          ]
+        },
+        "binding": {
+          "type": "object",
+          "properties": {
+            "jobId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "session": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "targetId": {
+              "type": "string"
+            },
+            "operation": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            }
+          },
+          "required": [
+            "jobId",
+            "session",
+            "revision",
+            "targetId",
+            "operation"
+          ]
+        }
+      },
+      "required": [
+        "actionId",
+        "state"
+      ]
+    },
+    "start": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "started": {
+          "type": "boolean",
+          "const": true
+        },
+        "humanized": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "started",
+        "humanized"
+      ],
+      "additionalProperties": false
+    },
+    "navigate": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "revision": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "pageText": {
+          "type": "string"
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "tag": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "frameId": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "role": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "question": {
+                "type": "string"
+              },
+              "contentEditable": {
+                "type": "boolean"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "checked": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "disabled": {
+                "type": "boolean"
+              },
+              "href": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "options": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "string"
+                        },
+                        "text": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "text"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "rect": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "width": {
+                    "type": "number"
+                  },
+                  "height": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ]
+              },
+              "documentRect": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "width": {
+                    "type": "number"
+                  },
+                  "height": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ]
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "inViewport": {
+                "type": "boolean"
+              },
+              "occluded": {
+                "type": "boolean"
+              },
+              "focused": {
+                "type": "boolean"
+              },
+              "draggable": {
+                "type": "boolean"
+              },
+              "maxLength": {
+                "type": "number"
+              },
+              "minLength": {
+                "type": "number"
+              },
+              "pattern": {
+                "type": "string"
+              },
+              "invalid": {
+                "type": "boolean"
+              },
+              "selectedText": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "formIndex": {
+                "type": "number"
+              },
+              "formAction": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "formMethod": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "files": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "linkedInJobId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "tag",
+              "label",
+              "required",
+              "disabled",
+              "rect",
+              "documentRect",
+              "visible",
+              "inViewport",
+              "occluded"
+            ]
+          }
+        },
+        "viewport": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            },
+            "scrollX": {
+              "type": "number"
+            },
+            "scrollY": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "scrollX",
+            "scrollY"
+          ]
+        },
+        "scrollBounds": {
+          "type": "object",
+          "properties": {
+            "canUp": {
+              "type": "boolean"
+            },
+            "canDown": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "canUp",
+            "canDown"
+          ]
+        },
+        "frames": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "accessible": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "accessible"
+            ]
+          }
+        },
+        "completeness": {
+          "type": "object",
+          "properties": {
+            "topDocument": {
+              "type": "boolean"
+            },
+            "nestedFrames": {
+              "type": "boolean"
+            },
+            "shadowRoots": {
+              "type": "boolean"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "topDocument",
+            "nestedFrames",
+            "shadowRoots"
+          ]
+        },
+        "jobContent": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "company": {
+              "type": "string"
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "method": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text",
+                  "method"
+                ]
+              }
+            },
+            "overviewUrl": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "title",
+            "company",
+            "candidates"
+          ]
+        },
+        "tabs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "url": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "active": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "url",
+              "title",
+              "active"
+            ]
+          }
+        }
+      },
+      "required": [
+        "revision",
+        "fingerprint",
+        "url",
+        "title",
+        "pageText",
+        "elements",
+        "viewport",
+        "scrollBounds",
+        "frames",
+        "completeness",
+        "tabs"
+      ]
+    },
+    "navigate_effect": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "observation": {
+          "type": "object",
+          "properties": {
+            "revision": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "fingerprint": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "url": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "pageText": {
+              "type": "string"
+            },
+            "elements": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  },
+                  "tag": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "frameId": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "role": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "question": {
+                    "type": "string"
+                  },
+                  "contentEditable": {
+                    "type": "boolean"
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "value": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "checked": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "required": {
+                    "type": "boolean"
+                  },
+                  "disabled": {
+                    "type": "boolean"
+                  },
+                  "href": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "options": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "string"
+                            },
+                            "text": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "text"
+                          ]
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "rect": {
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      },
+                      "width": {
+                        "type": "number"
+                      },
+                      "height": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y",
+                      "width",
+                      "height"
+                    ]
+                  },
+                  "documentRect": {
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      },
+                      "width": {
+                        "type": "number"
+                      },
+                      "height": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y",
+                      "width",
+                      "height"
+                    ]
+                  },
+                  "visible": {
+                    "type": "boolean"
+                  },
+                  "inViewport": {
+                    "type": "boolean"
+                  },
+                  "occluded": {
+                    "type": "boolean"
+                  },
+                  "focused": {
+                    "type": "boolean"
+                  },
+                  "draggable": {
+                    "type": "boolean"
+                  },
+                  "maxLength": {
+                    "type": "number"
+                  },
+                  "minLength": {
+                    "type": "number"
+                  },
+                  "pattern": {
+                    "type": "string"
+                  },
+                  "invalid": {
+                    "type": "boolean"
+                  },
+                  "selectedText": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "formIndex": {
+                    "type": "number"
+                  },
+                  "formAction": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "formMethod": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "files": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "linkedInJobId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "tag",
+                  "label",
+                  "required",
+                  "disabled",
+                  "rect",
+                  "documentRect",
+                  "visible",
+                  "inViewport",
+                  "occluded"
+                ]
+              }
+            },
+            "viewport": {
+              "type": "object",
+              "properties": {
+                "width": {
+                  "type": "number"
+                },
+                "height": {
+                  "type": "number"
+                },
+                "scrollX": {
+                  "type": "number"
+                },
+                "scrollY": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "width",
+                "height",
+                "scrollX",
+                "scrollY"
+              ]
+            },
+            "scrollBounds": {
+              "type": "object",
+              "properties": {
+                "canUp": {
+                  "type": "boolean"
+                },
+                "canDown": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "canUp",
+                "canDown"
+              ]
+            },
+            "frames": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "accessible": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "accessible"
+                ]
+              }
+            },
+            "completeness": {
+              "type": "object",
+              "properties": {
+                "topDocument": {
+                  "type": "boolean"
+                },
+                "nestedFrames": {
+                  "type": "boolean"
+                },
+                "shadowRoots": {
+                  "type": "boolean"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "topDocument",
+                "nestedFrames",
+                "shadowRoots"
+              ]
+            },
+            "jobContent": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "company": {
+                  "type": "string"
+                },
+                "candidates": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "text",
+                      "method"
+                    ]
+                  }
+                },
+                "overviewUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "company",
+                "candidates"
+              ]
+            },
+            "tabs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "active": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "url",
+                  "title",
+                  "active"
+                ]
+              }
+            }
+          },
+          "required": [
+            "revision",
+            "fingerprint",
+            "url",
+            "title",
+            "pageText",
+            "elements",
+            "viewport",
+            "scrollBounds",
+            "frames",
+            "completeness",
+            "tabs"
+          ]
+        }
+      },
+      "required": [
+        "actionId",
+        "observation"
+      ],
+      "additionalProperties": false
+    },
+    "snapshot": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "revision": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "pageText": {
+          "type": "string"
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "tag": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "frameId": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "role": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "question": {
+                "type": "string"
+              },
+              "contentEditable": {
+                "type": "boolean"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "checked": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "disabled": {
+                "type": "boolean"
+              },
+              "href": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "options": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "string"
+                        },
+                        "text": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "text"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "rect": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "width": {
+                    "type": "number"
+                  },
+                  "height": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ]
+              },
+              "documentRect": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "width": {
+                    "type": "number"
+                  },
+                  "height": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ]
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "inViewport": {
+                "type": "boolean"
+              },
+              "occluded": {
+                "type": "boolean"
+              },
+              "focused": {
+                "type": "boolean"
+              },
+              "draggable": {
+                "type": "boolean"
+              },
+              "maxLength": {
+                "type": "number"
+              },
+              "minLength": {
+                "type": "number"
+              },
+              "pattern": {
+                "type": "string"
+              },
+              "invalid": {
+                "type": "boolean"
+              },
+              "selectedText": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "formIndex": {
+                "type": "number"
+              },
+              "formAction": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "formMethod": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "files": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "linkedInJobId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "tag",
+              "label",
+              "required",
+              "disabled",
+              "rect",
+              "documentRect",
+              "visible",
+              "inViewport",
+              "occluded"
+            ]
+          }
+        },
+        "viewport": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            },
+            "scrollX": {
+              "type": "number"
+            },
+            "scrollY": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "scrollX",
+            "scrollY"
+          ]
+        },
+        "scrollBounds": {
+          "type": "object",
+          "properties": {
+            "canUp": {
+              "type": "boolean"
+            },
+            "canDown": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "canUp",
+            "canDown"
+          ]
+        },
+        "frames": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "accessible": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "accessible"
+            ]
+          }
+        },
+        "completeness": {
+          "type": "object",
+          "properties": {
+            "topDocument": {
+              "type": "boolean"
+            },
+            "nestedFrames": {
+              "type": "boolean"
+            },
+            "shadowRoots": {
+              "type": "boolean"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "topDocument",
+            "nestedFrames",
+            "shadowRoots"
+          ]
+        },
+        "jobContent": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "company": {
+              "type": "string"
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "method": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text",
+                  "method"
+                ]
+              }
+            },
+            "overviewUrl": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "title",
+            "company",
+            "candidates"
+          ]
+        },
+        "tabs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "url": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "active": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "url",
+              "title",
+              "active"
+            ]
+          }
+        }
+      },
+      "required": [
+        "revision",
+        "fingerprint",
+        "url",
+        "title",
+        "pageText",
+        "elements",
+        "viewport",
+        "scrollBounds",
+        "frames",
+        "completeness",
+        "tabs"
+      ]
+    },
+    "act": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "observation": {
+          "type": "object",
+          "properties": {
+            "revision": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "fingerprint": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "url": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "pageText": {
+              "type": "string"
+            },
+            "elements": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  },
+                  "tag": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "frameId": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "role": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "question": {
+                    "type": "string"
+                  },
+                  "contentEditable": {
+                    "type": "boolean"
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "value": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "checked": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "required": {
+                    "type": "boolean"
+                  },
+                  "disabled": {
+                    "type": "boolean"
+                  },
+                  "href": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "options": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "string"
+                            },
+                            "text": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "text"
+                          ]
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "rect": {
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      },
+                      "width": {
+                        "type": "number"
+                      },
+                      "height": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y",
+                      "width",
+                      "height"
+                    ]
+                  },
+                  "documentRect": {
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      },
+                      "width": {
+                        "type": "number"
+                      },
+                      "height": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y",
+                      "width",
+                      "height"
+                    ]
+                  },
+                  "visible": {
+                    "type": "boolean"
+                  },
+                  "inViewport": {
+                    "type": "boolean"
+                  },
+                  "occluded": {
+                    "type": "boolean"
+                  },
+                  "focused": {
+                    "type": "boolean"
+                  },
+                  "draggable": {
+                    "type": "boolean"
+                  },
+                  "maxLength": {
+                    "type": "number"
+                  },
+                  "minLength": {
+                    "type": "number"
+                  },
+                  "pattern": {
+                    "type": "string"
+                  },
+                  "invalid": {
+                    "type": "boolean"
+                  },
+                  "selectedText": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "formIndex": {
+                    "type": "number"
+                  },
+                  "formAction": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "formMethod": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "files": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "linkedInJobId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "tag",
+                  "label",
+                  "required",
+                  "disabled",
+                  "rect",
+                  "documentRect",
+                  "visible",
+                  "inViewport",
+                  "occluded"
+                ]
+              }
+            },
+            "viewport": {
+              "type": "object",
+              "properties": {
+                "width": {
+                  "type": "number"
+                },
+                "height": {
+                  "type": "number"
+                },
+                "scrollX": {
+                  "type": "number"
+                },
+                "scrollY": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "width",
+                "height",
+                "scrollX",
+                "scrollY"
+              ]
+            },
+            "scrollBounds": {
+              "type": "object",
+              "properties": {
+                "canUp": {
+                  "type": "boolean"
+                },
+                "canDown": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "canUp",
+                "canDown"
+              ]
+            },
+            "frames": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "accessible": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "accessible"
+                ]
+              }
+            },
+            "completeness": {
+              "type": "object",
+              "properties": {
+                "topDocument": {
+                  "type": "boolean"
+                },
+                "nestedFrames": {
+                  "type": "boolean"
+                },
+                "shadowRoots": {
+                  "type": "boolean"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "topDocument",
+                "nestedFrames",
+                "shadowRoots"
+              ]
+            },
+            "jobContent": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "company": {
+                  "type": "string"
+                },
+                "candidates": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "text",
+                      "method"
+                    ]
+                  }
+                },
+                "overviewUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "company",
+                "candidates"
+              ]
+            },
+            "tabs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "active": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "url",
+                  "title",
+                  "active"
+                ]
+              }
+            }
+          },
+          "required": [
+            "revision",
+            "fingerprint",
+            "url",
+            "title",
+            "pageText",
+            "elements",
+            "viewport",
+            "scrollBounds",
+            "frames",
+            "completeness",
+            "tabs"
+          ]
+        }
+      },
+      "required": [
+        "actionId",
+        "observation"
+      ],
+      "additionalProperties": false
+    },
+    "key": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "observation": {
+          "type": "object",
+          "properties": {
+            "revision": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "fingerprint": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "url": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "pageText": {
+              "type": "string"
+            },
+            "elements": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  },
+                  "tag": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "frameId": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "role": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "question": {
+                    "type": "string"
+                  },
+                  "contentEditable": {
+                    "type": "boolean"
+                  },
+                  "name": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "value": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "checked": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "required": {
+                    "type": "boolean"
+                  },
+                  "disabled": {
+                    "type": "boolean"
+                  },
+                  "href": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "options": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "string"
+                            },
+                            "text": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "text"
+                          ]
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "rect": {
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      },
+                      "width": {
+                        "type": "number"
+                      },
+                      "height": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y",
+                      "width",
+                      "height"
+                    ]
+                  },
+                  "documentRect": {
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      },
+                      "width": {
+                        "type": "number"
+                      },
+                      "height": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y",
+                      "width",
+                      "height"
+                    ]
+                  },
+                  "visible": {
+                    "type": "boolean"
+                  },
+                  "inViewport": {
+                    "type": "boolean"
+                  },
+                  "occluded": {
+                    "type": "boolean"
+                  },
+                  "focused": {
+                    "type": "boolean"
+                  },
+                  "draggable": {
+                    "type": "boolean"
+                  },
+                  "maxLength": {
+                    "type": "number"
+                  },
+                  "minLength": {
+                    "type": "number"
+                  },
+                  "pattern": {
+                    "type": "string"
+                  },
+                  "invalid": {
+                    "type": "boolean"
+                  },
+                  "selectedText": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "formIndex": {
+                    "type": "number"
+                  },
+                  "formAction": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "formMethod": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "files": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "linkedInJobId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "tag",
+                  "label",
+                  "required",
+                  "disabled",
+                  "rect",
+                  "documentRect",
+                  "visible",
+                  "inViewport",
+                  "occluded"
+                ]
+              }
+            },
+            "viewport": {
+              "type": "object",
+              "properties": {
+                "width": {
+                  "type": "number"
+                },
+                "height": {
+                  "type": "number"
+                },
+                "scrollX": {
+                  "type": "number"
+                },
+                "scrollY": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "width",
+                "height",
+                "scrollX",
+                "scrollY"
+              ]
+            },
+            "scrollBounds": {
+              "type": "object",
+              "properties": {
+                "canUp": {
+                  "type": "boolean"
+                },
+                "canDown": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "canUp",
+                "canDown"
+              ]
+            },
+            "frames": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "accessible": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "accessible"
+                ]
+              }
+            },
+            "completeness": {
+              "type": "object",
+              "properties": {
+                "topDocument": {
+                  "type": "boolean"
+                },
+                "nestedFrames": {
+                  "type": "boolean"
+                },
+                "shadowRoots": {
+                  "type": "boolean"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "topDocument",
+                "nestedFrames",
+                "shadowRoots"
+              ]
+            },
+            "jobContent": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "company": {
+                  "type": "string"
+                },
+                "candidates": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "text",
+                      "method"
+                    ]
+                  }
+                },
+                "overviewUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "company",
+                "candidates"
+              ]
+            },
+            "tabs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "active": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "url",
+                  "title",
+                  "active"
+                ]
+              }
+            }
+          },
+          "required": [
+            "revision",
+            "fingerprint",
+            "url",
+            "title",
+            "pageText",
+            "elements",
+            "viewport",
+            "scrollBounds",
+            "frames",
+            "completeness",
+            "tabs"
+          ]
+        }
+      },
+      "required": [
+        "actionId",
+        "observation"
+      ],
+      "additionalProperties": false
+    },
+    "scroll": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "revision": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "pageText": {
+          "type": "string"
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "tag": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "frameId": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "role": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "question": {
+                "type": "string"
+              },
+              "contentEditable": {
+                "type": "boolean"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "checked": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "disabled": {
+                "type": "boolean"
+              },
+              "href": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "options": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "string"
+                        },
+                        "text": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "text"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "rect": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "width": {
+                    "type": "number"
+                  },
+                  "height": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ]
+              },
+              "documentRect": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "width": {
+                    "type": "number"
+                  },
+                  "height": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ]
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "inViewport": {
+                "type": "boolean"
+              },
+              "occluded": {
+                "type": "boolean"
+              },
+              "focused": {
+                "type": "boolean"
+              },
+              "draggable": {
+                "type": "boolean"
+              },
+              "maxLength": {
+                "type": "number"
+              },
+              "minLength": {
+                "type": "number"
+              },
+              "pattern": {
+                "type": "string"
+              },
+              "invalid": {
+                "type": "boolean"
+              },
+              "selectedText": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "formIndex": {
+                "type": "number"
+              },
+              "formAction": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "formMethod": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "files": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "linkedInJobId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "tag",
+              "label",
+              "required",
+              "disabled",
+              "rect",
+              "documentRect",
+              "visible",
+              "inViewport",
+              "occluded"
+            ]
+          }
+        },
+        "viewport": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            },
+            "scrollX": {
+              "type": "number"
+            },
+            "scrollY": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "scrollX",
+            "scrollY"
+          ]
+        },
+        "scrollBounds": {
+          "type": "object",
+          "properties": {
+            "canUp": {
+              "type": "boolean"
+            },
+            "canDown": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "canUp",
+            "canDown"
+          ]
+        },
+        "frames": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "accessible": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "accessible"
+            ]
+          }
+        },
+        "completeness": {
+          "type": "object",
+          "properties": {
+            "topDocument": {
+              "type": "boolean"
+            },
+            "nestedFrames": {
+              "type": "boolean"
+            },
+            "shadowRoots": {
+              "type": "boolean"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "topDocument",
+            "nestedFrames",
+            "shadowRoots"
+          ]
+        },
+        "jobContent": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "company": {
+              "type": "string"
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "method": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text",
+                  "method"
+                ]
+              }
+            },
+            "overviewUrl": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "title",
+            "company",
+            "candidates"
+          ]
+        },
+        "tabs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "url": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "active": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "url",
+              "title",
+              "active"
+            ]
+          }
+        }
+      },
+      "required": [
+        "revision",
+        "fingerprint",
+        "url",
+        "title",
+        "pageText",
+        "elements",
+        "viewport",
+        "scrollBounds",
+        "frames",
+        "completeness",
+        "tabs"
+      ]
+    },
+    "screenshot": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "base64": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "base64"
+      ],
+      "additionalProperties": false
+    },
+    "show": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "visible": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "visible"
+      ],
+      "additionalProperties": false
+    },
+    "tabs": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "url": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "url",
+          "title",
+          "active"
+        ]
+      }
+    },
+    "switch_tab": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "revision": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "pageText": {
+          "type": "string"
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "tag": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "frameId": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "role": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "question": {
+                "type": "string"
+              },
+              "contentEditable": {
+                "type": "boolean"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "checked": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "disabled": {
+                "type": "boolean"
+              },
+              "href": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "options": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "string"
+                        },
+                        "text": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "text"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "rect": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "width": {
+                    "type": "number"
+                  },
+                  "height": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ]
+              },
+              "documentRect": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "width": {
+                    "type": "number"
+                  },
+                  "height": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ]
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "inViewport": {
+                "type": "boolean"
+              },
+              "occluded": {
+                "type": "boolean"
+              },
+              "focused": {
+                "type": "boolean"
+              },
+              "draggable": {
+                "type": "boolean"
+              },
+              "maxLength": {
+                "type": "number"
+              },
+              "minLength": {
+                "type": "number"
+              },
+              "pattern": {
+                "type": "string"
+              },
+              "invalid": {
+                "type": "boolean"
+              },
+              "selectedText": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "formIndex": {
+                "type": "number"
+              },
+              "formAction": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "formMethod": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "files": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "linkedInJobId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "tag",
+              "label",
+              "required",
+              "disabled",
+              "rect",
+              "documentRect",
+              "visible",
+              "inViewport",
+              "occluded"
+            ]
+          }
+        },
+        "viewport": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            },
+            "scrollX": {
+              "type": "number"
+            },
+            "scrollY": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "scrollX",
+            "scrollY"
+          ]
+        },
+        "scrollBounds": {
+          "type": "object",
+          "properties": {
+            "canUp": {
+              "type": "boolean"
+            },
+            "canDown": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "canUp",
+            "canDown"
+          ]
+        },
+        "frames": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "accessible": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "accessible"
+            ]
+          }
+        },
+        "completeness": {
+          "type": "object",
+          "properties": {
+            "topDocument": {
+              "type": "boolean"
+            },
+            "nestedFrames": {
+              "type": "boolean"
+            },
+            "shadowRoots": {
+              "type": "boolean"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "topDocument",
+            "nestedFrames",
+            "shadowRoots"
+          ]
+        },
+        "jobContent": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "company": {
+              "type": "string"
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "method": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text",
+                  "method"
+                ]
+              }
+            },
+            "overviewUrl": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "title",
+            "company",
+            "candidates"
+          ]
+        },
+        "tabs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "url": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "active": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "url",
+              "title",
+              "active"
+            ]
+          }
+        }
+      },
+      "required": [
+        "revision",
+        "fingerprint",
+        "url",
+        "title",
+        "pageText",
+        "elements",
+        "viewport",
+        "scrollBounds",
+        "frames",
+        "completeness",
+        "tabs"
+      ]
+    },
+    "open_tab": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "revision": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "pageText": {
+          "type": "string"
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "tag": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "frameId": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "role": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "question": {
+                "type": "string"
+              },
+              "contentEditable": {
+                "type": "boolean"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "checked": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "disabled": {
+                "type": "boolean"
+              },
+              "href": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "options": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "string"
+                        },
+                        "text": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "text"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "rect": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "width": {
+                    "type": "number"
+                  },
+                  "height": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ]
+              },
+              "documentRect": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "width": {
+                    "type": "number"
+                  },
+                  "height": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ]
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "inViewport": {
+                "type": "boolean"
+              },
+              "occluded": {
+                "type": "boolean"
+              },
+              "focused": {
+                "type": "boolean"
+              },
+              "draggable": {
+                "type": "boolean"
+              },
+              "maxLength": {
+                "type": "number"
+              },
+              "minLength": {
+                "type": "number"
+              },
+              "pattern": {
+                "type": "string"
+              },
+              "invalid": {
+                "type": "boolean"
+              },
+              "selectedText": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "formIndex": {
+                "type": "number"
+              },
+              "formAction": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "formMethod": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "files": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "linkedInJobId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "tag",
+              "label",
+              "required",
+              "disabled",
+              "rect",
+              "documentRect",
+              "visible",
+              "inViewport",
+              "occluded"
+            ]
+          }
+        },
+        "viewport": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            },
+            "scrollX": {
+              "type": "number"
+            },
+            "scrollY": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "scrollX",
+            "scrollY"
+          ]
+        },
+        "scrollBounds": {
+          "type": "object",
+          "properties": {
+            "canUp": {
+              "type": "boolean"
+            },
+            "canDown": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "canUp",
+            "canDown"
+          ]
+        },
+        "frames": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "accessible": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "accessible"
+            ]
+          }
+        },
+        "completeness": {
+          "type": "object",
+          "properties": {
+            "topDocument": {
+              "type": "boolean"
+            },
+            "nestedFrames": {
+              "type": "boolean"
+            },
+            "shadowRoots": {
+              "type": "boolean"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "topDocument",
+            "nestedFrames",
+            "shadowRoots"
+          ]
+        },
+        "jobContent": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "company": {
+              "type": "string"
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "method": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text",
+                  "method"
+                ]
+              }
+            },
+            "overviewUrl": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "title",
+            "company",
+            "candidates"
+          ]
+        },
+        "tabs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "url": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "active": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "url",
+              "title",
+              "active"
+            ]
+          }
+        }
+      },
+      "required": [
+        "revision",
+        "fingerprint",
+        "url",
+        "title",
+        "pageText",
+        "elements",
+        "viewport",
+        "scrollBounds",
+        "frames",
+        "completeness",
+        "tabs"
+      ]
+    },
+    "history": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "revision": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "pageText": {
+          "type": "string"
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "tag": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "frameId": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "role": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "question": {
+                "type": "string"
+              },
+              "contentEditable": {
+                "type": "boolean"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "checked": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "disabled": {
+                "type": "boolean"
+              },
+              "href": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "options": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "string"
+                        },
+                        "text": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "value",
+                        "text"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "rect": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "width": {
+                    "type": "number"
+                  },
+                  "height": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ]
+              },
+              "documentRect": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "width": {
+                    "type": "number"
+                  },
+                  "height": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ]
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "inViewport": {
+                "type": "boolean"
+              },
+              "occluded": {
+                "type": "boolean"
+              },
+              "focused": {
+                "type": "boolean"
+              },
+              "draggable": {
+                "type": "boolean"
+              },
+              "maxLength": {
+                "type": "number"
+              },
+              "minLength": {
+                "type": "number"
+              },
+              "pattern": {
+                "type": "string"
+              },
+              "invalid": {
+                "type": "boolean"
+              },
+              "selectedText": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "formIndex": {
+                "type": "number"
+              },
+              "formAction": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "formMethod": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "files": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "linkedInJobId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "tag",
+              "label",
+              "required",
+              "disabled",
+              "rect",
+              "documentRect",
+              "visible",
+              "inViewport",
+              "occluded"
+            ]
+          }
+        },
+        "viewport": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            },
+            "scrollX": {
+              "type": "number"
+            },
+            "scrollY": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "scrollX",
+            "scrollY"
+          ]
+        },
+        "scrollBounds": {
+          "type": "object",
+          "properties": {
+            "canUp": {
+              "type": "boolean"
+            },
+            "canDown": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "canUp",
+            "canDown"
+          ]
+        },
+        "frames": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "accessible": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "accessible"
+            ]
+          }
+        },
+        "completeness": {
+          "type": "object",
+          "properties": {
+            "topDocument": {
+              "type": "boolean"
+            },
+            "nestedFrames": {
+              "type": "boolean"
+            },
+            "shadowRoots": {
+              "type": "boolean"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "topDocument",
+            "nestedFrames",
+            "shadowRoots"
+          ]
+        },
+        "jobContent": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "company": {
+              "type": "string"
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "method": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text",
+                  "method"
+                ]
+              }
+            },
+            "overviewUrl": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "title",
+            "company",
+            "candidates"
+          ]
+        },
+        "tabs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "url": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "active": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "url",
+              "title",
+              "active"
+            ]
+          }
+        }
+      },
+      "required": [
+        "revision",
+        "fingerprint",
+        "url",
+        "title",
+        "pageText",
+        "elements",
+        "viewport",
+        "scrollBounds",
+        "frames",
+        "completeness",
+        "tabs"
+      ]
+    },
+    "close": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "closed": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "closed"
+      ],
+      "additionalProperties": false
+    },
+    "cancel": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "cancelled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "cancelled"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

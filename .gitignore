@@ -1,0 +1,15 @@
+node_modules/
+out/
+dist/
+release/
+.venv/
+.tools/
+.data/
+output/
+tmp/
+coverage/
+test-results/
+__pycache__/
+*.log
+*.sqlite*
+.env

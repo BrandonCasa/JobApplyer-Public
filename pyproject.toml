@@ -1,0 +1,26 @@
+[project]
+name = "jobapplyer-documents"
+version = "0.4.3"
+requires-python = ">=3.12"
+dependencies = [
+    "jinja2",
+    "jsonschema==4.26.0",
+    "pydoll-python==2.27.0",
+    "pymupdf",
+]
+
+[dependency-groups]
+dev = [
+    "ruff",
+    "pyright",
+    "types-jsonschema>=4.26.0.20260518",
+]
+
+[tool.pyright]
+include = ["scripts"]
+typeCheckingMode = "strict"
+reportMatchNotExhaustive = true
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100

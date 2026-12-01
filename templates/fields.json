@@ -1,0 +1,197 @@
+[
+  {
+    "id": "summary",
+    "label": "Professional summary",
+    "source": "Library operations specialist with experience organizing collections, supporting public programs, and turning circulation records into clear reports.",
+    "maxChars": 179,
+    "wording": {
+      "source": "Library operations specialist with experience organizing collections, supporting public programs, and turning circulation records into clear reports.",
+      "alternatives": [
+        {
+          "focus": "Professional summary",
+          "value": "Library operations specialist experienced in organizing collections, supporting public programs, and reporting on circulation records."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bullet_01",
+    "label": "Experience bullet 1",
+    "source": "Cataloged new materials and checked classification records before shelving.",
+    "maxChars": 105,
+    "wording": {
+      "source": "Cataloged new materials and checked classification records before shelving.",
+      "alternatives": [
+        {
+          "focus": "Experience bullet 1",
+          "value": "Checked classification records and cataloged new materials before shelving."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bullet_02",
+    "label": "Experience bullet 2",
+    "source": "Prepared monthly reports on circulation, holds, and reservations.",
+    "maxChars": 95,
+    "wording": {
+      "source": "Prepared monthly reports on circulation, holds, and reservations.",
+      "alternatives": [
+        {
+          "focus": "Experience bullet 2",
+          "value": "Reported monthly on circulation, holds, and reservations."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bullet_03",
+    "label": "Experience bullet 3",
+    "source": "Coordinated shelf audits and corrected item locations in the catalog.",
+    "maxChars": 99,
+    "wording": {
+      "source": "Coordinated shelf audits and corrected item locations in the catalog.",
+      "alternatives": [
+        {
+          "focus": "Experience bullet 3",
+          "value": "Corrected catalog item locations and coordinated shelf audits."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bullet_04",
+    "label": "Experience bullet 4",
+    "source": "Wrote a handling guide for donated books and archival materials.",
+    "maxChars": 94,
+    "wording": {
+      "source": "Wrote a handling guide for donated books and archival materials.",
+      "alternatives": [
+        {
+          "focus": "Experience bullet 4",
+          "value": "Documented how to handle donated books and archival materials."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bullet_05",
+    "label": "Experience bullet 5",
+    "source": "Helped plan public reading events and prepare room schedules.",
+    "maxChars": 91,
+    "wording": {
+      "source": "Helped plan public reading events and prepare room schedules.",
+      "alternatives": [
+        {
+          "focus": "Experience bullet 5",
+          "value": "Prepared room schedules and helped plan public reading events."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bullet_06",
+    "label": "Experience bullet 6",
+    "source": "Logged repair requests for materials that needed new bindings.",
+    "maxChars": 92,
+    "wording": {
+      "source": "Logged repair requests for materials that needed new bindings.",
+      "alternatives": [
+        {
+          "focus": "Experience bullet 6",
+          "value": "Recorded new binding requests for items that needed repair."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bullet_07",
+    "label": "Experience bullet 7",
+    "source": "Trained front desk volunteers on the checkout and return process.",
+    "maxChars": 95,
+    "wording": {
+      "source": "Trained front desk volunteers on the checkout and return process.",
+      "alternatives": [
+        {
+          "focus": "Experience bullet 7",
+          "value": "Showed front desk volunteers how to handle checkouts and returns."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bullet_08",
+    "label": "Experience bullet 8",
+    "source": "Maintained a checklist for opening and closing the reading room.",
+    "maxChars": 94,
+    "wording": {
+      "source": "Maintained a checklist for opening and closing the reading room.",
+      "alternatives": [
+        {
+          "focus": "Experience bullet 8",
+          "value": "Kept a reading room opening and closing checklist."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bullet_09",
+    "label": "Experience bullet 9",
+    "source": "Sorted returned materials and routed requested items to the holds desk.",
+    "maxChars": 101,
+    "wording": {
+      "source": "Sorted returned materials and routed requested items to the holds desk.",
+      "alternatives": [
+        {
+          "focus": "Experience bullet 9",
+          "value": "Routed requested items to the holds desk and sorted returns."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bullet_10",
+    "label": "Experience bullet 10",
+    "source": "Created shelf signs to help visitors find frequently requested collections.",
+    "maxChars": 105,
+    "wording": {
+      "source": "Created shelf signs to help visitors find frequently requested collections.",
+      "alternatives": [
+        {
+          "focus": "Experience bullet 10",
+          "value": "Made signs for frequently requested collections so visitors could find them."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bullet_11",
+    "label": "Experience bullet 11",
+    "source": "Recorded supply counts and flagged items that needed restocking.",
+    "maxChars": 94,
+    "wording": {
+      "source": "Recorded supply counts and flagged items that needed restocking.",
+      "alternatives": [
+        {
+          "focus": "Experience bullet 11",
+          "value": "Counted supplies and flagged items for restocking."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bullet_12",
+    "label": "Experience bullet 12",
+    "source": "Answered visitor questions about library hours and borrowing procedures.",
+    "maxChars": 102,
+    "wording": {
+      "source": "Answered visitor questions about library hours and borrowing procedures.",
+      "alternatives": [
+        {
+          "focus": "Experience bullet 12",
+          "value": "Explained library hours and borrowing procedures to visitors."
+        }
+      ]
+    }
+  }
+]

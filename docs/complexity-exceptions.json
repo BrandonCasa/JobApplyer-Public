@@ -1,0 +1,30 @@
+{
+  "src/shared/job-policy.ts::jobDecision": {
+    "maximum": 19,
+    "reason": "Exhaustive command eligibility dispatch keeps contextual denial order visible in one owner; splitting each action would increase tracing depth.",
+    "owner": "JobApplyer maintainers",
+    "review": "Independent safety checkpoint 2 and final maintainability checkpoint",
+    "removal": "Reassess when this dispatcher is changed; any further increase fails"
+  },
+  "src/shared/job-policy.ts::localDecision": {
+    "maximum": 28,
+    "reason": "Exhaustive eleven-action domain decision table; each branch returns a direct denial or permission without effect callbacks.",
+    "owner": "JobApplyer maintainers",
+    "review": "Independent safety checkpoint 2 and final maintainability checkpoint",
+    "removal": "Reassess when this dispatcher is changed; any further increase fails"
+  },
+  "tests/unit/job-policy.test.ts::it:characterizes apply, resume, regenerate, skip and inspect across persisted statuses": {
+    "maximum": 19,
+    "reason": "Intentional cross-product characterization of status, approval, reservation and action; nested loops express the tested dimensions.",
+    "owner": "JobApplyer maintainers",
+    "review": "Independent safety checkpoint 2 and final maintainability checkpoint",
+    "removal": "Reassess when this dispatcher is changed; any further increase fails"
+  },
+  "scripts/browser_worker/worker.py::act": {
+    "maximum": 42,
+    "reason": "Baseline C901 was 40. Two navigation branches retain live target validation, durable claim, effect and completion in the existing dispatcher. No generic effect callback protocol is introduced.",
+    "owner": "JobApplyer maintainers",
+    "review": "Independent safety checkpoint 2 and final maintainability checkpoint",
+    "removal": "Reassess when this dispatcher is changed; any further increase fails"
+  }
+}

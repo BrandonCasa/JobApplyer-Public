@@ -1,0 +1,14 @@
+.git
+node_modules
+.venv
+.tools
+tmp
+out
+release
+output
+test-results
+coverage
+*.log
+.data
+.env
+*.sqlite*

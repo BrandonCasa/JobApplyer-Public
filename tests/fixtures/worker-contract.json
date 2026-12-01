@@ -1,0 +1,98 @@
+[
+  {
+    "name": "hello",
+    "command": "hello",
+    "request": {
+      "version": 2,
+      "id": "one",
+      "command": "hello",
+      "payload": {}
+    },
+    "valid": true
+  },
+  {
+    "name": "unknown command",
+    "request": {
+      "version": 2,
+      "id": "one",
+      "command": "erase",
+      "payload": {}
+    },
+    "valid": false
+  },
+  {
+    "name": "old version",
+    "request": {
+      "version": 1,
+      "id": "one",
+      "command": "hello",
+      "payload": {}
+    },
+    "valid": false
+  },
+  {
+    "name": "missing payload",
+    "request": {
+      "version": 2,
+      "id": "one",
+      "command": "hello"
+    },
+    "valid": false
+  },
+  {
+    "name": "unknown privileged flag",
+    "request": {
+      "version": 2,
+      "id": "one",
+      "command": "start",
+      "payload": {
+        "profileDir": "fixture",
+        "headless": true,
+        "humanize": false
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "invalid revision boolean",
+    "request": {
+      "version": 2,
+      "id": "one",
+      "command": "act",
+      "payload": {
+        "jobId": "job",
+        "actionId": "action",
+        "targetId": "target",
+        "revision": true,
+        "operation": "click"
+      }
+    },
+    "valid": false
+  },
+  {
+    "name": "valid action",
+    "request": {
+      "version": 2,
+      "id": "one",
+      "command": "act",
+      "payload": {
+        "jobId": "job",
+        "actionId": "action",
+        "targetId": "target",
+        "revision": 1,
+        "operation": "click"
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "null payload",
+    "request": {
+      "version": 2,
+      "id": "one",
+      "command": "hello",
+      "payload": null
+    },
+    "valid": false
+  }
+]

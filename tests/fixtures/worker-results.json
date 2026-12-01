@@ -1,0 +1,119 @@
+[
+  {
+    "name": "valid handshake",
+    "command": "hello",
+    "result": {
+      "protocolVersion": 2,
+      "ledgerVersion": 2
+    },
+    "valid": true
+  },
+  {
+    "name": "incompatible handshake",
+    "command": "hello",
+    "result": {
+      "protocolVersion": 1,
+      "ledgerVersion": 2
+    },
+    "valid": false
+  },
+  {
+    "name": "wrong result",
+    "command": "hello",
+    "result": {
+      "started": true,
+      "humanized": true
+    },
+    "valid": false
+  },
+  {
+    "name": "incomplete observation",
+    "command": "snapshot",
+    "result": {
+      "revision": 1,
+      "elements": []
+    },
+    "valid": false
+  },
+  {
+    "name": "complete empty observation",
+    "command": "snapshot",
+    "result": {
+      "revision": 1,
+      "fingerprint": "one",
+      "url": "https://example.com",
+      "title": "Fixture",
+      "pageText": "",
+      "elements": [],
+      "viewport": {
+        "width": 100,
+        "height": 100,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "scrollBounds": {
+        "canUp": false,
+        "canDown": false
+      },
+      "frames": [],
+      "completeness": {
+        "topDocument": true,
+        "nestedFrames": true,
+        "shadowRoots": true
+      },
+      "tabs": []
+    },
+    "valid": true
+  },
+  {
+    "name": "malformed cancel",
+    "command": "cancel",
+    "result": {
+      "cancelled": "yes"
+    },
+    "valid": false
+  },
+  {
+    "name": "duplicate tab identities",
+    "command": "snapshot",
+    "result": {
+      "revision": 1,
+      "fingerprint": "one",
+      "url": "https://example.com",
+      "title": "Fixture",
+      "pageText": "",
+      "elements": [],
+      "viewport": {
+        "width": 100,
+        "height": 100,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "scrollBounds": {
+        "canUp": false,
+        "canDown": false
+      },
+      "frames": [],
+      "completeness": {
+        "topDocument": true,
+        "nestedFrames": true,
+        "shadowRoots": true
+      },
+      "tabs": [
+        {
+          "id": "same",
+          "url": "",
+          "title": "",
+          "active": true
+        },
+        {
+          "id": "same",
+          "url": "",
+          "title": "",
+          "active": false
+        }
+      ]
+    },
+    "valid": false
+  }
+]

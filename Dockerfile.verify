@@ -1,0 +1,16 @@
+FROM node:26.2.0-bookworm AS node
+FROM ubuntu:24.04
+COPY --from=node /usr/local/ /usr/local/
+COPY --from=ghcr.io/astral-sh/uv:0.11.32 /uv /uvx /usr/local/bin/
+RUN apt-get update && apt-get install -y sudo ca-certificates git curl libatomic1 && useradd -m -u 1001 runner && echo 'runner ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/runner
+ENV UV_PYTHON=3.14.3
+USER runner
+WORKDIR /home/runner/workspace
+COPY --chown=runner:runner package.json package-lock.json pyproject.toml uv.lock ./
+RUN sudo npm install -g npm@12.1.0 && npm ci && uv sync --frozen
+COPY --chown=runner:runner scripts/provision-linux.sh scripts/provision-linux.sh
+RUN bash scripts/provision-linux.sh
+COPY --chown=runner:runner . .
+# Windows build contexts mark files executable; match Git mode 100644.
+RUN find scripts -type f -name "*.py" -exec chmod 0644 {} +
+CMD ["bash", "scripts/linux-browser-checks.sh"]
